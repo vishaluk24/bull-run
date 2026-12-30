@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#efe2c4">
+    <meta name="description" content="Ride a decade of NSE market history in a little hill-climb game.">
+    <title>Bull Run — Ride the market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Special+Elite&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Bull Run home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>bull<span class="brand-light">run</span></span>
+        </a>
+        <div class="top-note"><span class="live-dot"></span> NSE ROAD ATLAS · EST. 2016</div>
+        <a class="data-link" href="https://finance.yahoo.com/" target="_blank" rel="noreferrer">MARKET DATA ↗</a>
+      </header>
+
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> UP TO A DECADE OF NSE HISTORY · PRINTED WITH PRIDE</div>
+          <h1>The market's <span>long haul.</span></h1>
+          <p>Real monthly market history, hand-painted into one gloriously bumpy road.</p>
+        </div>
+        <div class="ticker-select">
+          <label for="ticker">SEARCH NSE STOCKS</label>
+          <div class="select-wrap">
+            <input id="ticker" type="search" list="ticker-options" value="^NSEI"
+              placeholder="Ticker or company" autocomplete="off"
+              aria-label="Search all NSE stocks by ticker or company">
+            <datalist id="ticker-options">
+              <option value="^NSEI" label="NIFTY 50 · Index"></option>
+              <option value="^NSEBANK" label="NIFTY BANK · Index"></option>
+              <option value="RELIANCE.NS" label="Reliance Industries Limited"></option>
+              <option value="TCS.NS" label="Tata Consultancy Services Limited"></option>
+              <option value="INFY.NS" label="Infosys Limited"></option>
+              <option value="HDFCBANK.NS" label="HDFC Bank Limited"></option>
+              <option value="ICICIBANK.NS" label="ICICI Bank Limited"></option>
+            </datalist>
+            <span class="select-chevron" aria-hidden="true">⌕</span>
+          </div>
+          <span class="market-status"><span class="status-dot"></span>
+            <span id="market-status-text">MONTHLY · UP TO 10 YEARS · 3-DAY DELAY</span>
+          </span>
+        </div>
+      </section>
+
+      <section class="game-card" aria-label="Stock chart driving game">
+        <div class="game-top">
+          <div class="stock-identity">
+            <div class="ticker-icon" aria-hidden="true">N</div>
+            <div>
+              <div id="company-name" class="company-name">NIFTY 50 <span class="exchange">· NSE</span></div>
+              <div class="company-sub">ROUTE REGISTER · NSE</div>
+            </div>
+          </div>
+          <div class="market-price">
+            <span id="current-price" class="price">—</span>
+            <span id="price-change" class="price-change">LOADING HISTORY…</span>
+          </div>
+          <div class="game-stats">
+            <div class="stat"><span class="stat-label">DISTANCE</span><strong id="distance">0<span> km</span></strong></div>
+            <div class="stat"><span class="stat-label">COINS</span><strong id="coins">0<span> ✦</span></strong></div>
+            <div class="stat"><span class="stat-label">SCORE</span><strong id="score">0<span> pts</span></strong></div>
+            <div class="stat"><span class="stat-label">BEST SCORE</span><strong id="best-score">0<span> pts</span></strong></div>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game" aria-label="Drive a painted Indian truck along a road made from real monthly stock prices"></canvas>
+          <div class="zoom-controls" role="group" aria-label="Road zoom controls">
+            <button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out; Ctrl+wheel over the road also zooms">−</button>
+            <button id="zoom-reset" class="zoom-level" type="button" aria-label="Reset zoom" title="Reset zoom">100%</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in; Ctrl+wheel over the road also zooms">+</button>
+          </div>
+          <div id="loading" class="loading-overlay">
+            <div class="loader"></div>
+            <span>FINDING THE ROAD…</span>
+          </div>
+          <div id="game-message" class="game-message">
+            <span class="message-kicker">YOUR MARKET RIDE AWAITS</span>
+            <strong>Ready to roll?</strong>
+            <span class="message-hint">Hold <kbd>↑</kbd> or <kbd>W</kbd> to accelerate</span>
+            <button id="start-button" class="start-button" type="button">START YOUR ENGINE <span>→</span></button>
+          </div>
+          <div id="toast" class="toast" role="status"></div>
+          <div class="canvas-caption"><span class="legend-line"></span> PRICE TERRAIN <span id="chart-range">2016 — 2026</span></div>
+        </div>
+
+        <div class="game-bottom">
+          <div class="timeline">
+            <div class="timeline-head"><span id="journey-title">YOUR MARKET RIDE</span><span id="journey-progress">0% COMPLETE</span></div>
+            <div class="timeline-track"><div id="timeline-fill" class="timeline-fill"></div><div id="timeline-marker" class="timeline-marker"></div></div>
+            <div class="timeline-dates"><span id="start-date">2016</span><span id="end-date">2026</span></div>
+          </div>
+          <div class="fuel-meter" aria-label="Fuel level">
+            <div class="fuel-heading"><span>FUEL</span><strong id="fuel-level">100%</strong></div>
+            <div class="fuel-track"><div id="fuel-fill" class="fuel-fill"></div></div>
+            <span class="fuel-hint">GRAB PETROL CANS</span>
+          </div>
+          <div class="controls-hint">
+            <span class="control"><kbd>↑</kbd><kbd>W</kbd> ACCELERATE</span>
+            <span class="control"><kbd>←</kbd><kbd>→</kbd> BALANCE</span>
+            <span class="control"><kbd>↓</kbd><kbd>S</kbd> BRAKE</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button type="button" data-control="left" aria-label="Tilt back">↶</button>
+        <button type="button" data-control="brake" aria-label="Brake">BRAKE</button>
+        <button type="button" data-control="accelerate" aria-label="Accelerate">GO <span>↗</span></button>
+        <button type="button" data-control="right" aria-label="Tilt forward">↷</button>
+      </div>
+
+      <footer class="footer">
+        <span>NO ACCOUNT. NO PRESSURE. JUST ONE MORE RIDE.</span>
+        <span>NOT INVESTMENT ADVICE <span class="footer-sep">·</span> DATA: YAHOO FINANCE</span>
+      </footer>
+    </main>
+    <script src="/game.js"></script>
+  </body>
+</html>
